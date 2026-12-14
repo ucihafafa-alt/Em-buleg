@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+ function signed(){ return request.auth != null; }
+ function admin(){ return signed() && request.auth.token.firebase.sign_in_provider == 'password' && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true; }
+ function owner(id){ return signed() && request.auth.uid == id && request.auth.token.firebase.sign_in_provider == 'phone'; }
+ function fields(){return ['rd','surname','given','age','sex','province','district','area','address','phone','consent'];}
+ function str(s,n){return s is string && s.size() <= n;}
+ function valid(d){return d.keys().hasAll(fields()) && d.rd is string && d.rd.matches('^[А-ЯЁӨҮ]{2}[0-9]{8}$') && str(d.surname,80) && d.surname.size()>0 && str(d.given,80) && d.given.size()>0 && d.age is int && d.age>=0 && d.age<=120 && d.sex in ['Эрэгтэй','Эмэгтэй','Тодорхойгүй'] && str(d.province,80) && d.province.size()>0 && str(d.district,80) && d.district.size()>0 && str(d.area,80) && d.area.size()>0 && str(d.address,200) && d.phone == request.auth.token.phone_number && d.consent == true;}
+ match /admins/{id}{ allow get: if signed() && request.auth.uid == id; allow list,write: if false; }
+ match /citizens/{id}{
+ allow get: if owner(id) || admin();
+ allow list: if admin();
+ allow create: if owner(id) && request.resource.data.keys().hasOnly(fields()) && valid(request.resource.data);
+ allow update: if (owner(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields()) && valid(request.resource.data) && request.resource.data.rd == resource.data.rd) || (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['group','assessedAt','assessedBy']) && request.resource.data.group is int && request.resource.data.group>=1 && request.resource.data.group<=5 && request.resource.data.assessedAt == request.time && request.resource.data.assessedBy == request.auth.uid);
+ allow delete: if false;
+ }
+ match /{document=**}{ allow read,write: if false; }
+ }
+}
