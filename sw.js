@@ -1,4 +1,4 @@
-const CACHE='em-buleg-v51';const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='em-buleg-v52';const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE&&/^em-buleg-v5/.test(k))await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{const r=await c.match(e.request);if(r)return r;if(e.request.mode==='navigate')return await c.match('./index.html')||Response.error();return Response.error()}})())});
