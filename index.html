@@ -1,6 +1,221 @@
-<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#075c61"><link rel="manifest" href="manifest.webmanifest"><title>ЭМ бүлэг 4.0</title><style>
-*{box-sizing:border-box}body{margin:0;background:#eaf2f3;color:#18383c;font:16px system-ui,sans-serif}header{background:#075c61;color:white;padding:24px 20px}header div,main{max-width:760px;margin:auto}h1{font-size:26px;margin:8px 0}h2{font-size:22px;margin:0 0 12px}h3{font-size:18px}small,.muted{color:#526d70}header small{color:#c3e6e3}main{padding:14px 12px 50px}.card{background:white;border:1px solid #d3e2e3;border-radius:18px;padding:18px;margin-bottom:14px}label{display:block;font-weight:650;margin:13px 0 5px}input,select,textarea{display:block;width:100%;font:inherit;padding:12px;border:1px solid #b7cacc;border-radius:10px;background:#f8fbfb;color:#18383c}input[type=checkbox]{width:20px;display:inline-block;vertical-align:middle}button{font:inherit;font-weight:650;border:0;border-radius:10px;padding:12px 15px;background:#075c61;color:white;cursor:pointer;margin:8px 0}button.alt{background:#e0eeee;color:#075c61}button:disabled{opacity:.5}.wide{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:12px;background:#fff4dc;border-radius:10px;color:#74520b;white-space:pre-line}.result{padding:15px;background:#e3f3ee;border-radius:12px;white-space:pre-line}.row{border-top:1px solid #dbe6e7;padding:12px 0;overflow-wrap:anywhere}.row p{margin:5px 0}.big{font-size:32px;font-weight:750}.bar{height:8px;border-radius:10px;background:#e2eeee;margin:5px 0 12px}.bar i{display:block;height:100%;background:#167d77;border-radius:10px}.statline{display:flex;justify-content:space-between;gap:10px} [hidden]{display:none!important} @media(max-width:350px){.grid{grid-template-columns:1fr}}
-</style></head><body><header><div><small>ЭРҮҮЛ МЭНДИЙН СТАТИСТИК · V4.0</small><h1>Хүн амын эрүүл мэндийн бүлэг</h1><small id="net">Холболт шалгаж байна</small></div></header><main><div id="status" class="notice" hidden role="status"></div><section id="login" class="card"><h2>Иргэн нэвтрэх / бүртгүүлэх</h2><p class="muted">Утасны дугаар, өөрийн нууц үгээр нэвтэрнэ. SMS код шаардахгүй.</p><form id="phoneForm"><label for="phone">Утасны дугаар (+976)</label><input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required autocomplete="username" placeholder="8 оронтой дугаар"><label for="citizenPass">Нууц үг</label><input id="citizenPass" type="password" minlength="12" maxlength="128" required autocomplete="current-password"><button class="wide" type="submit" id="signIn">Нэвтрэх</button><button class="wide alt" type="button" id="registerToggle">Шинээр бүртгүүлэх</button></form><form id="registerForm" hidden><h3>Шинэ хэрэглэгч</h3><p class="muted">Утасны дугаар эзэмшигчийг автоматаар баталгаажуулахгүй. Нууц үгээ мартвал энэ хувилбарт өөрөө сэргээх боломжгүй.</p><label for="regPhone">Утасны дугаар (+976)</label><input id="regPhone" type="tel" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required autocomplete="username"><label for="regPass">Шинэ нууц үг (12 ба түүнээс дээш тэмдэгт)</label><input id="regPass" type="password" minlength="12" maxlength="128" required autocomplete="new-password"><label for="regRepeat">Нууц үг давтах</label><input id="regRepeat" type="password" minlength="12" maxlength="128" required autocomplete="new-password"><button class="wide" type="submit">Бүртгүүлэх</button><button type="button" class="alt wide" id="cancelRegister">Буцах</button></form><button id="adminToggle" class="alt wide">Админ нэвтрэх</button><form id="adminForm" hidden><label for="email">Админы и-мэйл</label><input id="email" type="email" required autocomplete="username"><label for="pass">Нууц үг</label><input id="pass" type="password" required autocomplete="current-password"><button class="wide">Админ нэвтрэх</button></form></section>
-<section id="session" class="card" hidden><strong id="who"></strong> <button id="logout" class="alt">Гарах</button></section><section id="citizen" hidden><div class="card"><h2>Миний мэдээлэл</h2><p class="muted">Бүртгэлийг эрүүл мэндийн ажилтан биечлэн нягтална.</p><div id="myGroup" class="result"></div><form id="profileForm"><label>Регистрийн дугаар</label><input id="rd" required maxlength="10" placeholder="2 үсэг, 8 цифр"><div class="grid"><div><label>Овог</label><input id="surname" maxlength="80" required></div><div><label>Нэр</label><input id="given" maxlength="80" required></div><div><label>Нас</label><input id="age" type="number" min="0" max="120" required></div><div><label>Хүйс</label><select id="sex" required><option value="">Сонгох</option><option>Эрэгтэй</option><option>Эмэгтэй</option><option>Тодорхойгүй</option></select></div></div><label>Аймаг / нийслэл</label><input id="province" maxlength="80" required><label>Сум / дүүрэг</label><input id="district" maxlength="80" required><label>Баг / хороо</label><input id="area" maxlength="80" required><label>Дэлгэрэнгүй хаяг (шаардлагатай бол)</label><input id="address" maxlength="200"><label><input id="consent" type="checkbox" required> Мэдээллийг эрх бүхий эрүүл мэндийн ажилтан үзэж, үнэлгээ болон статистикт ашиглахыг зөвшөөрч байна.</label><button class="wide">Мэдээлэл хадгалах</button></form></div></section>
-<section id="admin" hidden><div class="card"><h2>Админ удирдлага</h2><div class="tabs"><button id="refresh">Шинэчлэх</button><button id="export" class="alt">Нэгтгэл CSV</button></div><label>Хайлт (РД, утас, нэр, хаяг)</label><input id="search" placeholder="Хайх"><div class="grid"><div><label>Бүлэг</label><select id="groupFilter"><option value="all">Бүгд</option><option value="0">Тодорхойлоогүй</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option><option value="5">V</option></select></div><div><label>Хүйс</label><select id="sexFilter"><option value="all">Бүгд</option><option>Эрэгтэй</option><option>Эмэгтэй</option><option>Тодорхойгүй</option></select></div><div><label>Доод нас</label><input id="minAge" type="number" min="0" max="120" placeholder="0"></div><div><label>Дээд нас</label><input id="maxAge" type="number" min="0" max="120" placeholder="120"></div></div><label>Байршил</label><select id="areaFilter"><option value="all">Бүх байршил</option></select><p class="muted">Шүүсэн бүртгэлийн тоо</p><div id="count" class="big">0</div><div id="bars"></div><div id="breakdown"></div></div><div class="card"><h2>Иргэдийн бүртгэл</h2><div id="list"></div></div><div class="card" id="assessment" hidden><h2>Эмчийн үнэлгээ</h2><p id="target"></p><p class="muted">Эмчийн үзлэг, шинжилгээний баталгаатай мэдээллээр бөглөнө.</p><div id="questions"></div><button id="calc" class="wide">Бүлэг санал болгох</button><div id="result" class="result" hidden></div><label><input type="checkbox" id="confirmed"> Иргэний хэн болохыг биечлэн шалгаж, эрх бүхий эмч үнэлгээг нягталсан</label><button id="saveGroup" disabled class="wide">Баталгаажуулж хадгалах</button><button id="closeAssessment" class="alt wide">Хаах</button></div></section>
-<section class="card" id="offline"><h2>Офлайн бүлгийн тооцоолуур</h2><p class="muted">Хувийн мэдээлэл оруулахгүй. Зөвхөн эмчийн урьдчилсан үнэлгээ; хадгалалт, синк хийхгүй.</p><div id="offlineQuestions"></div><button id="offlineCalc" class="wide">Тооцоолох</button><div id="offlineResult" class="result" hidden></div></section><p class="muted">Туршилтын хувилбар · Бодит мэдээлэл ашиглахаас өмнө байгууллагын зөвшөөрөл, эрхийн шалгалт болон эмнэлзүйн алгоритмын баталгаажуулалт шаардлагатай.</p></main><script src="classify.js"></script><script src="offline.js"></script><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b6b6f">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ЭМ бүлэг 5.0</title>
+<style>
+:root{--bg:#eaf4f5;--bg2:#f5fbfb;--card:#ffffff;--ink:#13363a;--muted:#5f7d81;--brand:#0b6b6f;--brand2:#0f8d8c;--accent:#f3fbfb;--line:#d4e4e5;--warn:#fff3d6;--ok:#e5f5ef;--danger:#ffe4e4}
+*{box-sizing:border-box}html,body{margin:0;padding:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:linear-gradient(180deg,#e9f6f6 0%,#f8fbfb 40%,#eef4f5 100%)}
+body{min-height:100vh}
+header{background:linear-gradient(135deg,#075c61,#0f7b7f 55%,#168d8a);color:#fff;padding:18px 14px 24px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+header .wrap,main,footer{max-width:860px;margin:auto}
+.brand-row{display:flex;gap:14px;align-items:center}
+.logo{width:72px;height:72px;border-radius:50%;background:#fff;object-fit:cover;border:3px solid rgba(255,255,255,.35);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+h1{font-size:31px;line-height:1.08;margin:6px 0 8px}.badge{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.2px}.sub{color:#daf2f0;margin-top:4px}.hero-note{margin-top:10px;color:#ecffff;font-size:14px}
+main{padding:16px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 8px 22px rgba(10,64,70,.06)}
+.card h2{font-size:24px;margin:0 0 10px}.card h3{font-size:18px;margin:8px 0 8px}.muted{color:var(--muted)}.small{font-size:13px}.notice,.ok,.danger{padding:12px 14px;border-radius:14px;white-space:pre-line;margin-bottom:12px}.notice{background:var(--warn);color:#725214}.ok{background:var(--ok);color:#165f44}.danger{background:var(--danger);color:#7d2020}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}button,.btn{appearance:none;border:0;border-radius:12px;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}button.alt,.btn.alt{background:#e3f1f1;color:var(--brand)}button.ghost{background:#fff;color:var(--brand);border:1px solid #b9d7d7}button.warn{background:#d94b4b}button:disabled{opacity:.55;cursor:not-allowed}.wide{width:100%}
+label{display:block;font-weight:700;margin:13px 0 5px}input,select,textarea{width:100%;font:inherit;padding:12px 13px;border-radius:12px;border:1px solid #bfd5d6;background:#f8fbfb;color:var(--ink)}textarea{min-height:86px;resize:vertical}input[type=checkbox],input[type=radio]{width:18px;height:18px;vertical-align:middle;margin-right:8px}.choice{display:flex;gap:18px;flex-wrap:wrap;padding-top:4px}.choice label{display:flex;align-items:center;font-weight:600;margin:4px 0}
+hr{border:none;border-top:1px solid #e0ebeb;margin:16px 0}.list{display:grid;gap:12px}.item{border:1px solid #d8e6e6;border-radius:16px;padding:14px;background:#fcfefe}.item strong{font-size:17px}.pill{display:inline-block;border-radius:999px;padding:4px 9px;background:#edf7f7;color:#0a6669;font-size:12px;font-weight:700}.result{padding:14px;border-radius:14px;background:#e7f6ef;white-space:pre-line}.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat .box{background:#f3fbfb;border:1px solid #d8ebec;border-radius:16px;padding:14px}.big{font-size:30px;font-weight:800}.bar{height:9px;background:#e1efef;border-radius:999px;overflow:hidden;margin:5px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0f7b7f,#1aa39f)}[hidden]{display:none!important}
+footer{padding:0 12px 28px;color:#5f7d81}.caps{font-size:13px;text-transform:uppercase;letter-spacing:.3px;font-weight:800;color:#0f7b7f}.hint{font-size:12px;color:#6a8689}
+@media(max-width:760px){.grid,.grid3,.stat{grid-template-columns:1fr}h1{font-size:26px}.brand-row{align-items:flex-start}.logo{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand-row">
+      <img src="logo.webp" alt="Зүүнбүрэн сумын эрүүл мэндийн төвийн лого" class="logo">
+      <div>
+        <div class="badge">ЭРҮҮЛ МЭНДИЙН СТАТИСТИК · V5.0</div>
+        <h1>Хүн амын эрүүл мэндийн бүлэг</h1>
+        <div class="sub">Бүртгэл · Асуумж · Ангилал · Статистик</div>
+        <div class="hero-note">Локал туршилтын хувилбар · Иргэн 4 оронтой PIN-аар нэвтэрнэ · Дараагийн шатанд нэгдсэн мэдээллийн сантай холбоно</div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="topNotice" class="notice">Туршилтын V5 хувилбар ачааллаа. Энэ хувилбар одоогоор тухайн төхөөрөмж дээрээ мэдээлэл хадгална.</div>
+
+  <div class="tabs">
+    <button data-view="home" class="navBtn">Нүүр</button>
+    <button data-view="register" class="navBtn alt">Бүртгэл / Нэвтрэх</button>
+    <button data-view="citizen" class="navBtn alt">Миний хэсэг</button>
+    <button data-view="admin" class="navBtn alt">Админ / Статистик</button>
+  </div>
+
+  <section id="homeView" class="card">
+    <div class="caps">Товч мэдээлэл</div>
+    <h2>Энэ хувилбарт юу шинэ вэ?</h2>
+    <ul>
+      <li>Таны өгсөн логог толгой хэсэгт оруулсан.</li>
+      <li>Энгийн, эмнэлгийн өнгө төрхтэй шинэ фон болон цэвэр загвартай.</li>
+      <li>Иргэн 4 оронтой PIN кодоор бүртгүүлэх ба нэвтрэх боломжтой.</li>
+      <li>Том хүний бүртгэл болон эцэг/эх хүүхдээ бүртгүүлэх 2 горимтой.</li>
+      <li>РД, утасны дугаараар давхардал шалгаж “өмнө нь бүртгэгдсэн байна” гэж мэдэгдэнэ.</li>
+      <li>Архи, тамхи, ундны ус, орон сууц, ажил эрхлэлтийн асуумж нэмэгдсэн.</li>
+      <li>Эрүүл мэндийн бүлгийн I–V ангилал албан тодорхойлолтын дагуу тооцоологдоно.</li>
+      <li>Админ хэсэгт бүлэг, хүйс, нас, ажил эрхлэлт, ус, сууцны статистик гарна.</li>
+    </ul>
+    <p class="muted small">Асуумжийн бүтэц нь өрх, сум, тосгоны ЭМТ хүн амын бүртгэл, эрсдэлийн үнэлгээ, эрүүл мэндийн бүлгийн ангилал хийх шаардлагад нийцүүлэхээр өргөтгөсөн.</p>
+  </section>
+
+  <section id="registerView" class="card" hidden>
+    <div class="caps">Нэвтрэх / Бүртгүүлэх</div>
+    <h2>Иргэн нэвтрэх</h2>
+    <p class="muted">Өөрийн 8 оронтой утасны дугаар болон 4 оронтой PIN кодоор нэвтэрнэ.</p>
+    <form id="loginForm">
+      <div class="grid">
+        <div><label for="loginPhone">Утасны дугаар</label><input id="loginPhone" maxlength="8" inputmode="numeric" placeholder="99001234" required></div>
+        <div><label for="loginPin">4 оронтой PIN</label><input id="loginPin" maxlength="4" inputmode="numeric" placeholder="1234" required></div>
+      </div>
+      <button class="wide" type="submit">Нэвтрэх</button>
+    </form>
+    <hr>
+    <h3>Шинээр бүртгүүлэх</h3>
+    <form id="accountForm">
+      <label>Бүртгэлийн төрөл</label>
+      <div class="choice">
+        <label><input type="radio" name="personMode" value="adult" checked> Өөрийгөө бүртгүүлэх</label>
+        <label><input type="radio" name="personMode" value="child"> Эцэг / эх хүүхдээ бүртгүүлэх</label>
+      </div>
+      <div class="grid">
+        <div><label for="regPhone">Утасны дугаар</label><input id="regPhone" maxlength="8" inputmode="numeric" placeholder="99001234" required></div>
+        <div><label for="regPin">4 оронтой PIN</label><input id="regPin" maxlength="4" inputmode="numeric" placeholder="1234" required></div>
+      </div>
+      <label for="regPin2">PIN давтах</label><input id="regPin2" maxlength="4" inputmode="numeric" placeholder="1234" required>
+      <button class="wide" type="submit">Аккаунт үүсгэх</button>
+      <p class="hint">PIN код нь 4 цифр байна. Энэ нь туршилтын хувилбар тул аюулгүй байдлын эцсийн шийдэл биш.</p>
+    </form>
+    <hr>
+    <h3>Локал админ нэвтрэх</h3>
+    <p class="muted">Туршилтаар статистик харах зориулалттай. Анхны код: <strong>1111</strong></p>
+    <form id="adminLoginForm" class="grid">
+      <div><label for="adminPin">Админ PIN</label><input id="adminPin" maxlength="4" inputmode="numeric" placeholder="1111" required></div>
+      <div style="align-self:end"><button class="wide" type="submit">Админ нэвтрэх</button></div>
+    </form>
+  </section>
+
+  <section id="citizenView" hidden>
+    <div class="card" id="sessionCard">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div class="caps">Миний хэсэг</div>
+          <strong id="sessionLabel">Нэвтрээгүй байна</strong>
+        </div>
+        <button id="logoutBtn" class="alt">Гарах</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="caps">1-р алхам</div>
+      <h2>Иргэний үндсэн бүртгэл</h2>
+      <form id="profileForm">
+        <label>Бүртгэлийн төрөл</label>
+        <div class="choice">
+          <label><input type="radio" name="profileMode" value="adult" checked> Том хүн</label>
+          <label><input type="radio" name="profileMode" value="child"> Хүүхэд</label>
+        </div>
+
+        <div id="adultBlock">
+          <div class="grid">
+            <div><label for="rd">Регистрийн дугаар</label><input id="rd" placeholder="АБ12345678" maxlength="10"></div>
+            <div><label for="employment">Ажил эрхлэлт</label><select id="employment"><option value="">Сонгох</option><option>Ажилтай</option><option>Ажилгүй</option><option>Оюутан</option><option>Тэтгэвэрт</option><option>Бусад</option></select></div>
+          </div>
+          <div class="grid">
+            <div><label for="surname">Овог</label><input id="surname" maxlength="80"></div>
+            <div><label for="given">Нэр</label><input id="given" maxlength="80"></div>
+            <div><label for="birthDate">Төрсөн огноо</label><input id="birthDate" type="date"></div>
+            <div><label for="age">Нас</label><input id="age" type="number" min="0" max="120"></div>
+            <div><label for="sex">Хүйс</label><select id="sex"><option value="">Сонгох</option><option>Эрэгтэй</option><option>Эмэгтэй</option><option>Тодорхойгүй</option></select></div>
+            <div><label for="familyRole">Гэр бүлийн байдал</label><select id="familyRole"><option value="">Сонгох</option><option>Гэрлэсэн</option><option>Гэрлээгүй</option><option>Өрх толгойлсон</option><option>Бусад</option></select></div>
+          </div>
+        </div>
+
+        <div id="childBlock" hidden>
+          <div class="ok small">Хүүхдийн мэдээллийг эцэг/эх эсвэл хууль ёсны асран хамгаалагч бүртгэнэ.</div>
+          <h3>Эцэг / эхийн мэдээлэл</h3>
+          <div class="grid">
+            <div><label for="parentName">Эцэг / эхийн овог нэр</label><input id="parentName" maxlength="120"></div>
+            <div><label for="parentRelation">Хамаарал</label><select id="parentRelation"><option value="">Сонгох</option><option>Ээж</option><option>Аав</option><option>Асран хамгаалагч</option></select></div>
+            <div><label for="parentRd">Эцэг / эхийн РД</label><input id="parentRd" maxlength="10" placeholder="АБ12345678"></div>
+            <div><label for="parentPhone">Эцэг / эхийн утас</label><input id="parentPhone" maxlength="8" inputmode="numeric" placeholder="99001234"></div>
+          </div>
+          <h3>Хүүхдийн мэдээлэл</h3>
+          <div class="grid">
+            <div><label for="childRd">Хүүхдийн РД</label><input id="childRd" maxlength="10" placeholder="АБ12345678"></div>
+            <div><label for="childStatus">Хүүхдийн байдал</label><select id="childStatus"><option value="Хүүхэд">Хүүхэд</option><option>Цэцэрлэг</option><option>Сурагч</option><option>Оюутан</option></select></div>
+            <div><label for="childSurname">Овог</label><input id="childSurname" maxlength="80"></div>
+            <div><label for="childGiven">Нэр</label><input id="childGiven" maxlength="80"></div>
+            <div><label for="childBirthDate">Төрсөн огноо</label><input id="childBirthDate" type="date"></div>
+            <div><label for="childAge">Нас</label><input id="childAge" type="number" min="0" max="18"></div>
+            <div><label for="childSex">Хүйс</label><select id="childSex"><option value="">Сонгох</option><option>Эрэгтэй</option><option>Эмэгтэй</option><option>Тодорхойгүй</option></select></div>
+          </div>
+        </div>
+
+        <h3>Хаяг, ахуйн нөхцөл</h3>
+        <div class="grid">
+          <div><label for="province">Аймаг / нийслэл</label><input id="province" maxlength="80"></div>
+          <div><label for="district">Сум / дүүрэг</label><input id="district" maxlength="80"></div>
+          <div><label for="area">Баг / хороо</label><input id="area" maxlength="80"></div>
+          <div><label for="address">Дэлгэрэнгүй хаяг</label><input id="address" maxlength="160"></div>
+          <div><label for="waterSource">Ундны усны эх үүсвэр</label><select id="waterSource"><option value="">Сонгох</option><option>Зөөврийн ус</option><option>Худаг</option><option>Гүний ус</option><option>Төвлөрсөн шугам</option><option>Бусад</option></select></div>
+          <div><label for="housingType">Орон сууцны нөхцөл</label><select id="housingType"><option value="">Сонгох</option><option>Түрээс</option><option>Гэр</option><option>Байшин</option><option>Орон сууц</option><option>Бусад</option></select></div>
+        </div>
+
+        <h3>Амьдралын хэв маяг / эрсдэл</h3>
+        <div class="grid">
+          <div><label for="smoking">Тамхи хэрэглэдэг эсэх</label><select id="smoking"><option value="">Сонгох</option><option>Үгүй</option><option>Тийм</option><option>Өмнө хэрэглэж байсан</option></select></div>
+          <div><label for="alcohol">Архи хэрэглэдэг эсэх</label><select id="alcohol"><option value="">Сонгох</option><option>Үгүй</option><option>Тийм</option><option>Хааяа</option></select></div>
+        </div>
+
+        <label><input id="consent" type="checkbox"> Бүртгэсэн мэдээллийг эрүүл мэндийн бүлэг тодорхойлох болон статистикт ашиглахыг зөвшөөрч байна.</label>
+        <button class="wide" type="submit">Бүртгэл хадгалах</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="caps">2-р алхам</div>
+      <h2>Эрүүл мэндийн бүлэг тодорхойлох асуумж</h2>
+      <p class="muted">Энэ хэсэг нь эрүүл мэндийн бүлгийг I–V хэлбэрээр ангилах эмнэлзүйн асуумжийг агуулна. Нэмэлт эрсдэлийн мэдээлэл нь статистик, урьдчилан сэргийлэх ажлын зорилготой.</p>
+      <div id="questions"></div>
+      <div class="grid">
+        <div><label for="riskBp">Даралт ихсэх эрсдэл / түүх</label><select id="riskBp"><option value="">Сонгох</option><option>Үгүй</option><option>Тийм</option><option>Мэдэхгүй</option></select></div>
+        <div><label for="riskSugar">Чихрийн шижингийн эрсдэл / түүх</label><select id="riskSugar"><option value="">Сонгох</option><option>Үгүй</option><option>Тийм</option><option>Мэдэхгүй</option></select></div>
+        <div><label for="childGrowth">Хүүхдийн өсөлт, хөгжил</label><select id="childGrowth"><option value="">Хамаарахгүй / сонгох</option><option>Хэвийн</option><option>Эрсдэлтэй</option><option>Нарийвчилж үнэлэх шаардлагатай</option></select></div>
+        <div><label for="childVaccination">Хүүхдийн товлолт дархлаажуулалт</label><select id="childVaccination"><option value="">Хамаарахгүй / сонгох</option><option>Насандаа</option><option>Хоцрогдолтой</option><option>Мэдэхгүй</option></select></div>
+      </div>
+      <button id="calcBtn" class="wide">Бүлэг тооцоолох</button>
+      <div id="groupResult" class="result" hidden></div>
+    </div>
+  </section>
+
+  <section id="adminView" class="card" hidden>
+    <div class="caps">Админ</div>
+    <h2>Нэгтгэсэн статистик</h2>
+    <p class="muted">Одоогийн хувилбар нь зөвхөн энэ төхөөрөмж дээр хадгалсан бүртгэлээр статистик гаргана.</p>
+    <div class="row" style="justify-content:space-between">
+      <button id="refreshStats">Шинэчлэх</button>
+      <button id="exportCsv" class="alt">CSV татах</button>
+      <button id="clearLocal" class="ghost">Локал туршилтын сан цэвэрлэх</button>
+    </div>
+    <div class="stat" id="statTop"></div>
+    <div id="bars"></div>
+    <div id="breakdowns"></div>
+    <hr>
+    <h3>Бүртгэгдсэн иргэд</h3>
+    <div id="recordList" class="list"></div>
+  </section>
+</main>
+<footer>
+  <p class="small">Албан үндэслэл: Өрх, сум, тосгоны ЭМТ хүн амын бүртгэл, эрсдэлийн үнэлгээ, эрүүл мэндийн бүлгээр ангилах шаардлагад нийцүүлэн өргөтгөсөн туршилтын загвар.</p>
+</footer>
+<script src="classify.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
